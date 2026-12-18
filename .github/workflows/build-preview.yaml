@@ -32,7 +32,7 @@ jobs:
 
       - name: Set up Ruby (no bundle install)
         if: github.event.action != 'closed'
-        uses: ruby/setup-ruby@v1.196.0
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.2"
           bundler-cache: false
@@ -43,7 +43,7 @@ jobs:
 
       - name: Install Ruby packages
         if: github.event.action != 'closed'
-        uses: ruby/setup-ruby@v1.196.0
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.2"
           bundler-cache: true

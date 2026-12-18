@@ -24,5 +24,5 @@ group :jekyll_plugins do
   gem "jekyll-sitemap"
   gem "jekyll-redirect-from"
   gem "jekyll-feed"
-  gem "jekyll-last-modified-at"
+  gem "jekyll-last-modified-at", ">= 1.3.2"  # 1.3.0 needs posix-spawn, which no longer compiles on CI
 end
