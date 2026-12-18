@@ -135,7 +135,11 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "Update citations [skip ci]"
-          push_options: "--force-with-lease"
+          # Plain push, never forced: the action runs `git fetch` right before
+          # pushing, which makes --force-with-lease pass and would overwrite any
+          # commit pushed while citations were building (~10 min). If a push
+          # lands in that window this step fails instead, and the newer run
+          # (triggered by that push) regenerates citations and deploys.
 
       - name: Open pull request with updated citations
         if: |
