@@ -893,6 +893,20 @@ body section.background:has(.team-hero) + section.background {
   margin: 0;
 }
 
+/* Map colours (no tile layer: ocean = box background, land = SVG paths) */
+.collab-map-box {
+  --map-ocean:  #f5f8fc;
+  --map-land:   #dbe3ee;
+  --map-border: #ffffff;
+  --map-collab: var(--accent);
+}
+
+[data-dark="true"] .collab-map-box {
+  --map-ocean:  #0f1623;
+  --map-land:   #2a3650;
+  --map-border: #0f1623;
+}
+
 .collab-map-box {
   width: 100%;
   height: 430px;
@@ -904,6 +918,53 @@ body section.background:has(.team-hero) + section.background {
 
   @media (max-width: 600px) {
     height: 280px;
+  }
+}
+
+/* beats leaflet.css's grey .leaflet-container background */
+.collab-map-box.leaflet-container {
+  background: var(--map-ocean);
+}
+
+.collab-country {
+  fill: var(--map-land);
+  fill-opacity: 1;
+  stroke: var(--map-border);
+  stroke-width: 0.6px;
+}
+
+.collab-country--active {
+  fill: var(--map-collab);
+  fill-opacity: 0.85;
+  cursor: pointer;
+
+  &:hover {
+    fill-opacity: 1;
+  }
+}
+
+.collab-dot {
+  fill: var(--map-collab);
+  fill-opacity: 1;
+  stroke: #ffffff;
+  stroke-width: 1.5px;
+}
+
+/* Leaflet controls follow the site theme (its defaults are white) */
+.collab-map-box .leaflet-control-attribution {
+  background: var(--surface);
+  color: var(--gray);
+  opacity: 0.85;
+}
+
+.collab-map-box .leaflet-bar a {
+  background: var(--surface);
+  color: var(--text);
+  border-bottom-color: var(--hairline);
+
+  &.leaflet-disabled {
+    background: var(--surface-2);
+    color: var(--gray);
   }
 }
 
@@ -923,9 +984,9 @@ body section.background:has(.team-hero) + section.background {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #1a6640;
+  background: var(--accent);
   border: 2px solid #fff;
-  box-shadow: 0 0 0 1.5px #1a6640;
+  box-shadow: 0 0 0 1.5px var(--accent);
   flex-shrink: 0;
 }
 
@@ -960,6 +1021,11 @@ body section.background:has(.team-hero) + section.background {
   border-radius: 8px;
   padding: 0;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+  background: var(--surface); /* leaflet's white made dark-mode text invisible */
+}
+
+.collab-map-popup .leaflet-popup-tip {
+  background: var(--surface);
 }
 
 .collab-map-popup .leaflet-popup-content {

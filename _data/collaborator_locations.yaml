@@ -1,5 +1,7 @@
 # Countries with which InfoLab has collaborated in the last five years.
 # lat/lng values are approximate country centroids or capital cities.
+# The map fills each country by matching `name` against Natural Earth's
+# country names; when they differ, give Natural Earth's name as `map_name`.
 
 - name: "Egypt"
   region: "Africa"
@@ -47,6 +49,7 @@
   lng: 54.3773
 
 - name: "United States"
+  map_name: "United States of America"
   region: "Americas"
   lat: 37.0902
   lng: -95.7129

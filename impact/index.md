@@ -15,7 +15,7 @@ title: Research Impact
     <p class="team-hero-sub">Bibliometric overview of InfoLab's scholarly output and influence.</p>
     <div class="team-hero-stats">
       <div class="team-hstat">
-        <span class="team-hstat-num">7,772</span>
+        <span class="team-hstat-num">7,750+</span>
         <span class="team-hstat-lbl">Citations</span>
       </div>
       <div class="team-hstat-sep"></div>
@@ -48,7 +48,7 @@ title: Research Impact
 <div class="impact-metrics-grid">
   <div class="impact-metric-card impact-metric-card--primary">
     <div class="impact-metric-icon"><i class="fa-solid fa-quote-left"></i></div>
-    <div class="impact-metric-num">7,772</div>
+    <div class="impact-metric-num">7,750+</div>
     <div class="impact-metric-lbl">Total Citations</div>
     <div class="impact-metric-note">Google Scholar · All time</div>
   </div>
