@@ -21,15 +21,11 @@ jobs:
     if: github.repository != 'greenelab/lab-website-template'
     uses: ./.github/workflows/update-citations.yaml
 
+  # update-citations commits new citations straight to main ("[skip ci]"),
+  # so redeploy the live site here. build-site takes no inputs: passing one
+  # (e.g. open-pr) makes the whole workflow fail to start.
   build-site:
     needs: update-citations
     # only rebuild if citations actually changed
     if: needs.update-citations.outputs.changed == 'true'
     uses: ./.github/workflows/build-site.yaml
-    with:
-      open-pr: true
-
-  build-preview:
-    needs: update-citations
-    if: needs.update-citations.outputs.changed == 'true'
-    uses: ./.github/workflows/build-preview.yaml

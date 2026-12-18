@@ -14,8 +14,12 @@ on:
   # run if user manually requests it
   workflow_dispatch:
 
+# build-site needs pages + id-token to deploy; a called workflow can't have more
+# permissions than its caller, so without these the run fails to start.
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   update-url:

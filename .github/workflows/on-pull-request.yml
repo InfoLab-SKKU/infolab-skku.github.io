@@ -13,10 +13,22 @@ permissions:
   contents: write
   pull-requests: write
 
+# SECURITY: pull_request_target runs with a write token and repo secrets, and
+# both jobs check out and execute the PR's own code (_cite/*.py, Gemfile,
+# _plugins/*.rb). Only run for branches pushed to this repo by lab members,
+# never for pull requests from forks.
 jobs:
   update-citations:
+    # nothing to update once a PR is closed/merged
+    if: |
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.action != 'closed'
     uses: ./.github/workflows/update-citations.yaml
 
   build-preview:
     needs: update-citations
+    # still runs on "closed" (update-citations skipped) to remove the preview
+    if: |
+      !failure() && !cancelled() &&
+      github.event.pull_request.head.repo.full_name == github.repository
     uses: ./.github/workflows/build-preview.yaml
