@@ -15,6 +15,11 @@
 # The 3 most recent entries are featured there; items without an image
 # fall back to a default picture.
 
+- title: "Our paper on Relational Response Fields (RRFs) has been accepted to ICLR 2027!"
+  date: 2026-12-18
+  description: "We are pleased to announce that our paper, 'Relational Response Fields: A General Theory of Black-Box LLM Response Consistency and Recovery,' has been accepted to the International Conference on Learning Representations (ICLR 2027). The work introduces a novel mathematical framework that establishes the fundamental conditions and limits of black-box LLM response recovery, demonstrating why consistency alone cannot guarantee correctness. The theoretical findings are validated across multiple LLMs and diverse tasks, providing new insights into the design of more reliable and trustworthy LLM systems. Congratulations to the InfoLab team!"
+  url:
+
 - title: "Our 4D fMRI CrossFormer research featured by SKKU's S-PRESS"
   date: 2026-09-22
   description: "Our recent research, '4DfCF: 4D fMRI CrossFormer Vision Transformer,' published in the IEEE Journal of Biomedical and Health Informatics, has been featured in the Research Stories section of S-PRESS, Sungkyunkwan University's official news outlet. The work introduces a lightweight, explainable vision transformer that jointly models spatial and temporal patterns in 4D fMRI data for brain disorder diagnosis, outperforming comparison models on ADHD, Alzheimer's disease, and autism spectrum disorder benchmarks (F1-score of 96.28% on ADHD) while providing visual explanations of the brain regions driving each prediction."
